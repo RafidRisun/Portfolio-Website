@@ -1,14 +1,10 @@
-import { useEffect, useRef, useState, type Ref } from "react";
-import { FiChevronDown, FiChevronUp, FiDownload, FiX } from "react-icons/fi";
+import { useEffect, useRef, useState } from "react";
+import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 import { AboutContent, aboutSections } from "./about-content";
-import { cvUrl } from "../profile";
+import { SectionDialog, type SectionProps } from "./section-dialog";
 import styles from "./about-mirror.module.css";
 
-export function AboutMirror({ ref, onExit, onClose }: {
-  ref: Ref<HTMLDialogElement>;
-  onExit: () => void;
-  onClose: () => void;
-}) {
+export function AboutMirror(props: SectionProps) {
   const content = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState<"down" | "up" | null>(null);
@@ -31,14 +27,8 @@ export function AboutMirror({ ref, onExit, onClose }: {
   }, []);
 
   return (
-    <dialog className={styles.view} ref={ref} aria-label="About Me" onClose={onClose}
-      onCancel={event => { event.preventDefault(); onExit(); }}
-      onClick={event => { if (event.target === event.currentTarget) onExit(); }}>
-      <button className={styles.close} onClick={onExit} aria-label="Close About Me and go back to room">
-        Back to room <FiX aria-hidden />
-      </button>
+    <SectionDialog {...props} section="About Me" surfaceClass={styles.view}>
       <div className={styles.glass}>
-        <h2>About me</h2>
         <nav className={styles.chapters} aria-label="About Me sections">
           {aboutSections.map((label, index) => (
             <button key={label} aria-current={current === index ? "location" : undefined} onClick={() => {
@@ -51,7 +41,6 @@ export function AboutMirror({ ref, onExit, onClose }: {
           <AboutContent />
         </div>
         <div className={styles.actions}>
-          <a href={cvUrl} download><FiDownload aria-hidden /> Download CV</a>
           {direction && (
             <button aria-label={direction === "down" ? "Scroll down" : "Back to bio"}
               onClick={() => {
@@ -63,6 +52,6 @@ export function AboutMirror({ ref, onExit, onClose }: {
           )}
         </div>
       </div>
-    </dialog>
+    </SectionDialog>
   );
 }

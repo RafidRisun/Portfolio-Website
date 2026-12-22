@@ -6,7 +6,8 @@ import { FiChevronLeft, FiChevronRight, FiClock, FiDownload, FiMinus, FiMoon, Fi
 import type { mountRoom } from "./room/render";
 import type { LightingMode } from "./room/lighting";
 import { cvUrl } from "./profile";
-import { PortfolioDialog, sections, fallbackSections, type Section } from "./components/portfolio-dialog";
+import { PortfolioDialog } from "./components/portfolio-dialog";
+import { sections, fallbackSections, type Section } from "./components/section-dialog";
 import { Aquarium } from "./components/aquarium";
 import { ProjectScreen } from "./components/project-screen";
 import { ExperienceShelf } from "./components/experience-shelf";
@@ -29,8 +30,11 @@ export default function Home() {
   const focus = status === "ready" ? section : null;
 
   useEffect(() => {
-    if (focus && focusDialog.current) view.current?.openView(focus, focusDialog.current);
-  }, [focus]);
+    const dialog = focusDialog.current;
+    if (!section || !dialog) return;
+    if (status === "still") dialog.showModal();
+    else view.current?.openView(section, dialog);
+  }, [section, status]);
 
   useEffect(() => {
     let active = true;
@@ -76,7 +80,10 @@ export default function Home() {
 
   const focusProps = {
     ref: focusDialog,
-    onExit: () => view.current?.closeView(),
+    onExit: () => {
+      if (view.current) view.current.closeView();
+      else focusDialog.current?.close();
+    },
     onClose: () => {
       view.current?.resumeOrbit();
       setSection(null);
@@ -84,7 +91,7 @@ export default function Home() {
   };
 
   return (
-    <main className={styles.page} data-night={night} data-status={status} data-focused={!!focus}>
+    <main className={styles.page} data-night={night} data-status={status} data-focused={!!section}>
       <canvas ref={canvas} className={styles.scene} role="img" tabIndex={status === "ready" ? 0 : -1}
         aria-label={status === "ready"
           ? "Rafid’s bedroom in 3D. Use left and right arrow keys to change sections, Tab to reach the green button, plus and minus to zoom, and Home to reset."
@@ -170,7 +177,7 @@ export default function Home() {
           <button title="Reset view" aria-label="Reset view" onClick={() => view.current?.reset()}><FiRotateCcw /></button>
         </div>
       </footer>}
-      {focus === "Projects" ? (
+      {section === "Projects" ? (
         <ProjectScreen {...focusProps} />
       ) : focus === "Experience" ? (
         <ExperienceShelf {...focusProps} onHighlight={i => view.current?.highlightBook(i)}
@@ -181,7 +188,7 @@ export default function Home() {
         <ContactPrinter {...focusProps} />
       ) : focus === "Hobbies" ? (
         <Aquarium {...focusProps} feeding={feeding} onFeed={() => view.current?.feedFish()} />
-      ) : section && <PortfolioDialog section={section} onClose={() => setSection(null)} />}
+      ) : section && <PortfolioDialog {...focusProps} section={section} />}
     </main>
   );
 }

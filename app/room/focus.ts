@@ -4,7 +4,8 @@ import * as T from "three";
 // subject's local axes, so resizing and reversing the flight use the same path.
 export function focusView(camera: T.OrthographicCamera, target: T.Vector3,
   subject: { plane: T.Object3D; width: number; height: number },
-  reducedMotion: MediaQueryList, heightFraction = 0.72, widthFraction?: number) {
+  reducedMotion: MediaQueryList, heightFraction: number | "cover", widthFraction?: number) {
+  const fullscreen = heightFraction === "cover";
   const center = subject.plane.getWorldPosition(new T.Vector3());
   const orientation = subject.plane.getWorldQuaternion(new T.Quaternion());
   const start = new T.Euler(), end = new T.Euler().setFromQuaternion(orientation, "YXZ");
@@ -37,7 +38,11 @@ export function focusView(camera: T.OrthographicCamera, target: T.Vector3,
       const t = T.MathUtils.smoothstep(progress, 0, 1);
       const span = camera.top - camera.bottom;
       const from = span / camera.zoom;
-      pixelsPerUnit = Math.min(w * (widthFraction ?? (w < 650 ? 0.92 : 0.86)) / size.x, h * heightFraction / size.y);
+      // The monitor fills even a tall phone. Crop only its physical wallpaper,
+      // leaving the project grid free to lay out at the viewport's true size.
+      pixelsPerUnit = fullscreen
+        ? Math.max(w / size.x, h / size.y) * 1.025
+        : Math.min(w * (widthFraction ?? (w < 650 ? 0.92 : 0.86)) / size.x, h * heightFraction / size.y);
       // Exponential magnification keeps the apparent zoom speed even. Bring
       // the aim in faster so the subject stays in shot as the view narrows.
       const scale = Math.pow(h / (pixelsPerUnit * from), t);
@@ -59,17 +64,21 @@ export function focusView(camera: T.OrthographicCamera, target: T.Vector3,
         dialog = null;
         return;
       }
-      // Keep native text, scrolling and links aligned to the subject.
-      // Lay out once at reading size and transform its two axes during travel.
+      dialog.toggleAttribute("data-arrived", progress === 1);
+      const style = dialog.style;
+      if (fullscreen) {
+        style.opacity = String(T.MathUtils.smoothstep(progress, 0.80, 0.99));
+        return;
+      }
+      // Only the object content follows the camera. Navigation stays at the
+      // top of the viewport, outside this projected coordinate system.
       point.copy(center).project(camera);
       const scale = h * camera.zoom / (camera.top - camera.bottom) / pixelsPerUnit;
       u.copy(right).transformDirection(camera.matrixWorldInverse).multiplyScalar(scale);
       v.copy(down).transformDirection(camera.matrixWorldInverse).multiplyScalar(scale);
-      const style = dialog.style;
-      dialog.toggleAttribute("data-arrived", progress === 1);
-      style.width = size.x * pixelsPerUnit + "px";
-      style.height = size.y * pixelsPerUnit + "px";
-      style.transform = `matrix(${u.x},${-u.y},${v.x},${-v.y},${point.x * w / 2},${-point.y * h / 2})`;
+      style.setProperty("--surface-width", size.x * pixelsPerUnit + "px");
+      style.setProperty("--surface-height", size.y * pixelsPerUnit + "px");
+      style.setProperty("--surface-transform", `matrix(${u.x},${-u.y},${v.x},${-v.y},${point.x * w / 2},${-point.y * h / 2})`);
       style.opacity = String(T.MathUtils.smoothstep(progress, 0.54, 0.9));
     },
   };

@@ -1,5 +1,5 @@
 import * as T from "three";
-import type { Section } from "../components/portfolio-dialog";
+import type { Section } from "../components/section-dialog";
 
 export function roomPicking(canvas: HTMLCanvasElement, labels: HTMLElement, scene: T.Scene,
   camera: T.OrthographicCamera, targets: Record<Section, T.Group>, open: (section: Section) => void,

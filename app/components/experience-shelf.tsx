@@ -1,13 +1,10 @@
-import { useLayoutEffect, useRef, useState, type Ref } from "react";
-import { FiArrowLeft, FiBookOpen, FiChevronLeft, FiChevronRight, FiDownload, FiX } from "react-icons/fi";
+import { useLayoutEffect, useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { bindings, bookHeight, booksPerShelf, experiences, rolesOnShelf, shelfCount } from "../experience";
-import { cvUrl } from "../profile";
+import { SectionDialog, type SectionProps } from "./section-dialog";
 import styles from "./experience-shelf.module.css";
 
-export function ExperienceShelf({ ref, onExit, onClose, onHighlight, onPage }: {
-  ref: Ref<HTMLDialogElement>;
-  onExit: () => void;
-  onClose: () => void;
+export function ExperienceShelf({ onHighlight, onPage, ...props }: SectionProps & {
   onHighlight: (index: number) => void;
   onPage: (page: number) => void;
 }) {
@@ -47,23 +44,10 @@ export function ExperienceShelf({ ref, onExit, onClose, onHighlight, onPage }: {
     select(null);
   }
 
-  const goBack = selected === null ? onExit : allBooks;
-
   return (
-    <dialog className={styles.shelf} ref={ref} aria-label="Experience" onClose={onClose}
-      onCancel={event => { event.preventDefault(); goBack(); }}
-      onClick={event => { if (event.target === event.currentTarget) goBack(); }}>
+    <SectionDialog {...props} section="Experience" surfaceClass={styles.shelf}
+      books={selected === null ? undefined : back} onBack={selected === null ? props.onExit : allBooks}>
       <div className={styles.frame} data-reading={selected !== null}>
-        <header>
-          <h2><FiBookOpen aria-hidden /> Experience</h2>
-          {selected !== null ? (
-            <button ref={back} onClick={allBooks}><FiArrowLeft aria-hidden /> All books</button>
-          ) : (
-            <button onClick={onExit} aria-label="Close experience and go back to room">
-              Back to room <FiX aria-hidden />
-            </button>
-          )}
-        </header>
         <div ref={shelves} className={styles.books} hidden={selected !== null} role="region"
           aria-label="Experience books" tabIndex={0} onScroll={event => {
             const el = event.currentTarget;
@@ -118,17 +102,16 @@ export function ExperienceShelf({ ref, onExit, onClose, onHighlight, onPage }: {
             ))}
           </article>
         )}
-        <footer>
-          {(selected === null ? shelfCount : experiences.length) > 1 ? (
+        {(selected === null ? shelfCount : experiences.length) > 1 && (
+          <footer>
             <nav aria-label="Work history navigation">
               <button onClick={() => turn(-1)} aria-label={selected === null ? "Previous shelf" : "Previous role"}><FiChevronLeft /></button>
               <span aria-live="polite">{selected === null ? `Shelf ${page + 1} of ${shelfCount}` : `Role ${reading + 1} of ${experiences.length}`}</span>
               <button onClick={() => turn(1)} aria-label={selected === null ? "Next shelf" : "Next role"}><FiChevronRight /></button>
             </nav>
-          ) : <span>{selected === null && experiences.length > 0 && "Choose a book"}</span>}
-          <a href={cvUrl} download><FiDownload aria-hidden /> Download CV</a>
-        </footer>
+          </footer>
+        )}
       </div>
-    </dialog>
+    </SectionDialog>
   );
 }

@@ -1,49 +1,32 @@
-.shelf {
-  container-type: inline-size;
-  max-width: none;
-  max-height: none;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  opacity: 0;
-  overflow: visible;
-  color: #fff3d8;
-  background: transparent;
-  font: inherit;
-}
-.shelf::backdrop { background: transparent; }
+.shelf { color: #fff3d8; }
 .frame {
   position: absolute;
   inset: 0;
   font-size: clamp(13px, 1.95cqw, 30px);
   font-weight: 650;
 }
-.frame :is(header, footer, nav, button, h2, a) {
+.frame footer, .frame nav, .frame button {
   display: flex;
   align-items: center;
-  gap: 0.5em;
+  justify-content: center;
 }
-.frame header, .frame footer {
+.frame footer {
   position: absolute;
+  top: 100%;
   width: 100%;
-  justify-content: space-between;
+  height: 9.4cqw;
   text-shadow: 0 1px 5px #200b09;
 }
-.frame header { bottom: 100%; height: 11cqw; }
-.frame footer { top: 100%; height: 9.4cqw; }
-.frame h2 { font-size: 1.48em; letter-spacing: -0.04em; }
-.frame h2 svg { color: #ffd493; }
+.frame nav { gap: 0.8em; }
 .frame button { cursor: pointer; }
-.frame header button, .frame footer button, .frame footer a {
-  min-height: 32px;
-  padding: 0.48em 0.8em;
-  border-radius: 1.8em;
+.frame nav button {
+  width: max(32px, 2.2em);
+  aspect-ratio: 1;
+  border-radius: 50%;
   background: #2e100986;
 }
-.frame nav { gap: 0.6em; }
-.frame nav button { padding: 0.45em; }
-.frame button svg, .frame a svg { font-size: 1.18em; }
-.frame :is(header, footer) :is(button, a):hover { background: #26110dee; color: #ffde9a; }
+.frame nav svg { font-size: 1.18em; }
+.frame nav button:hover { background: #26110dee; color: #ffde9a; }
 .frame :focus-visible { outline: 3px solid #ffdc90; outline-offset: 1px; }
 .books {
   position: relative;
@@ -137,16 +120,14 @@
   @keyframes unfold { from { transform: perspective(100cqw) rotateY(85deg); } }
 }
 @container (max-width: 660px) {
-  .frame h2 { font-size: 1.26em; }
-  .frame header, .frame footer { min-height: 39px; }
+  .frame footer { min-height: 39px; }
   .frame nav { gap: 0.25em; }
-  .frame footer a { padding-inline: 0.55em; }
   .frame[data-reading="true"] {
-    height: min(104cqw, 70dvh);
+    height: min(104cqw, 100dvh - 142px);
     top: 50%;
     transform: translateY(-50%);
   }
-  .frame[data-reading="true"] :is(header, footer) {
+  .frame[data-reading="true"] footer {
     background: #492416f5;
     padding: 4px 7px;
     height: 48px;

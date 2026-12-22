@@ -1,17 +1,4 @@
-.printer {
-  container-type: inline-size;
-  max-width: none;
-  max-height: none;
-  margin: auto;
-  border: 0;
-  padding: 0;
-  overflow: visible;
-  opacity: 0;
-  font: inherit;
-  background: transparent;
-  color: #322b29;
-}
-.printer::backdrop { background: transparent; }
+.printer { color: #322b29; }
 .printer::before {
   content: "";
   position: absolute;
@@ -24,29 +11,10 @@
   background: #8cfec8;
   box-shadow: 0 0 2cqw #44ffab, 0 0 0 0.45cqw #221e23;
 }
-.printer[data-arrived]::before { animation: printing 460ms ease-in-out 5; }
+[data-arrived] .printer::before { animation: printing 460ms ease-in-out 5; }
 @keyframes printing {
   50% { opacity: 0.23; }
 }
-.printer button {
-  position: absolute;
-  top: 12%;
-  right: min(0px, calc(50cqw - 45vw));
-  background: var(--paper);
-  color: var(--text);
-  border-radius: 2em;
-  font-size: clamp(13px, 3.6cqw, 22px);
-  font-weight: 720;
-  display: flex;
-  align-items: center;
-  gap: 0.5em;
-  cursor: pointer;
-  min-height: 40px;
-  padding: 0.7em 1em;
-  box-shadow: 0 4px 15px #22162140;
-}
-.printer button svg { font-size: 1.2em; }
-.printer button:hover { color: var(--action); }
 .slot {
   position: absolute;
   inset: 34.06% 0 0;
@@ -73,7 +41,7 @@
   user-select: text;
   border-radius: 0 0 1cqw 1cqw;
 }
-.printer[data-arrived] .sheet {
+[data-arrived] .printer .sheet {
   transform: translateY(0);
   transition: none;
   animation: feedPaper 2300ms cubic-bezier(.26,.08,.36,1) both;
@@ -89,8 +57,7 @@
   100% { transform: translateY(0); }
 }
 .sheet header { text-align: center; border-bottom: 1px dashed #a4896c; padding-bottom: 3cqw; }
-.sheet h2 { font: bold 9.5cqw/1.12 Georgia, serif; letter-spacing: -0.05em; }
-.sheet p { margin-top: 1cqw; font-size: max(11px, 3.6cqw); font-weight: 700; letter-spacing: 0.06em; color: #745039; }
+.sheet h3 { font: bold 8cqw/1.25 Georgia, serif; letter-spacing: -0.045em; margin-block: 1.7cqw; }
 .sheet small { display: block; font-size: max(11px, 3.3cqw); color: #745039; }
 .sheet ul { margin-top: 1cqw; }
 .sheet li + li { border-top: 1px solid #e0d4c3; }
@@ -126,10 +93,10 @@
   .sheet a { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .printer[data-arrived]::before { animation: none; }
+  [data-arrived] .printer::before { animation: none; }
   .printer .sheet { transition: none; }
   /* One steady feed without the roller stops or blinking light. */
-  .printer[data-arrived] .sheet { animation: steadyFeed 1650ms ease-in-out both; }
+  [data-arrived] .printer .sheet { animation: steadyFeed 1650ms ease-in-out both; }
   @keyframes steadyFeed {
     0%, 10% { transform: translateY(-101%); }
     100% { transform: translateY(0); }

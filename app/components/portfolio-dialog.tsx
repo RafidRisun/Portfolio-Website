@@ -1,58 +1,15 @@
-import { useEffect, useRef } from "react";
-import { FiArrowUpRight, FiDownload, FiPlus, FiX } from "react-icons/fi";
-import { experiences, projects } from "../data";
-import { contacts, cvUrl, location } from "../profile";
+import { FiArrowUpRight } from "react-icons/fi";
+import { experiences } from "../experience";
+import { contacts, location } from "../profile";
 import { AboutContent } from "./about-content";
 import { Interests } from "./aquarium";
+import { SectionDialog, type Section, type SectionProps } from "./section-dialog";
 import styles from "./portfolio-dialog.module.css";
 
-export const sections = ["Projects", "Experience", "About Me", "Contact"] as const;
-export const fallbackSections = [...sections, "Hobbies"] as const;
-export type Section = typeof fallbackSections[number];
+type FallbackSection = Exclude<Section, "Projects">;
 
-export function ProjectLinks({ project }: { project: (typeof projects)[number] }) {
-  return (
-    <>
-      {[
-        [project.liveLabel ?? "Visit site", project.live], ["App Store", project.appstore],
-        ["Video demo", project.video], ["GitHub", project.repo],
-      ].map(([title, url]) => url && (
-        <a key={title} href={url} target="_blank" rel="noopener noreferrer">
-          {title} <FiArrowUpRight aria-hidden />
-        </a>
-      ))}
-    </>
-  );
-}
-
-function ProjectList() {
-  return (
-    <ol>
-      {projects.map((project, index) => (
-        <li className={styles.item} key={project.id}>
-          <details>
-            <summary>
-              <span className={styles.number}>{String(index + 1).padStart(2, "0")}</span>
-              <span>
-                <strong>{project.title}</strong>
-                <small>{project.tech}</small>
-              </span>
-              <FiPlus aria-hidden />
-            </summary>
-            <div className={styles.description}>
-              <p>{project.description}</p>
-              <ProjectLinks project={project} />
-            </div>
-          </details>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-function Content({ section }: { section: Section }) {
+function Content({ section }: { section: FallbackSection }) {
   switch (section) {
-    case "Projects": return <ProjectList />;
     case "Experience": return (
       <ol>
         {experiences.map(job => (
@@ -88,37 +45,12 @@ function Content({ section }: { section: Section }) {
   }
 }
 
-export function PortfolioDialog({ section, onClose }: { section: Section; onClose: () => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const element = dialog.current!;
-    element.showModal();
-    return () => element.close();
-  }, []);
-
-  function close() {
-    // Native focus restoration needs the dialog to still be in the document.
-    dialog.current?.close();
-    onClose();
-  }
-
+export function PortfolioDialog({ section, ...props }: SectionProps & { section: FallbackSection }) {
   return (
-    <dialog ref={dialog} aria-labelledby="section-title" className={styles.dialog}
-      onCancel={close} onClick={event => { if (event.target === event.currentTarget) close(); }}>
-      <div className={styles.body}>
-        <header>
-          <h2 id="section-title">{section}</h2>
-          <button onClick={close} aria-label="Close"><FiX /></button>
-        </header>
-        <div className={styles.scroll} tabIndex={0}>
-          <Content section={section} />
-          {(section === "Experience" || section === "About Me") && (
-            <a className={styles.download} href={cvUrl} download>
-              <FiDownload aria-hidden /> Download CV
-            </a>
-          )}
-        </div>
+    <SectionDialog {...props} section={section}>
+      <div className={styles.scroll} tabIndex={0}>
+        <Content section={section} />
       </div>
-    </dialog>
+    </SectionDialog>
   );
 }

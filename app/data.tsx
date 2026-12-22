@@ -146,7 +146,7 @@ I’m building resumable uploads, authenticated video seeking and background med
   {
     id: 14,
     title: "Child Sight Foundation (CSF Global)",
-    tech: "Local Orchestra · Program documentation, web development · August 2026 – Present",
+    tech: "Next.js, Tailwind CSS, Sanity CMS, Figma · Local Orchestra · August 2026 – Present",
     description: "I documented activities during a visit to the CSF Centre and reviewed program reports. I’m using that material to update the foundation’s website so visitors can understand its work, see the impact of its partnerships and find ways to donate.",
     live: "https://csf-global.vercel.app/",
   },
@@ -221,14 +221,14 @@ I’m building resumable uploads, authenticated video seeking and background med
   {
     id: 8,
     title: "Abdullah and Associates Law Firm Website (Freelance)",
-    tech: "Wordpress, html, css",
+    tech: "WordPress, HTML, CSS",
     description: `Redesigned and Developed a modern and responsive website for a law firm using Wordpress, HTML, and CSS. The website features a clean and professional design, easy navigation, and is optimized for both desktop and mobile devices. It includes sections for practice areas, attorney profiles, client testimonials, and a contact form to enhance user engagement and provide essential information about the firm's services.`,
     live: "https://abdullahandassociates.com/",
   },
   {
     id: 7,
     title: "Dreams Compass (Sparktech Agency)",
-    tech: "Expo React Native, TailwindCSS, Redux Toolkit",
+    tech: "React Native, Expo, Tailwind CSS, Redux Toolkit",
     description: `Refactored the Mobile Frontend and Integrated RESTful APIs of an existing project designed to support
 personal development and continuous learning for an overseas client with Authentication, Stripe payment for
 subscription, Viewing and Creating tasks. Used RTK-Query for API communication State and Data Management using Redux-Toolkit, Async Storage and Expo Secure-Storage.
@@ -238,7 +238,7 @@ Chatbot API Integrated, Audio recorder and player created for voice notes using 
   {
     id: 6,
     title: "Ultim8Sports (Sparktech Agency)",
-    tech: "Expo React Native, TailwindCSS",
+    tech: "React Native, Expo, Tailwind CSS",
     description: `Developed the Mobile Frontend and Integrating RESTful APIs of a Card Collectors application for an overseas client which provides showcasing cards, presents price charts from Ebay, scanning and adding new cards to the collection. Used TWRNC for styling with tailwindCSS.`,
     video:
       "https://docs.google.com/videos/d/1wO4UzPoBKbmcypXUXtmSy8_Ag4Eau4sUvvY4xQsYeNE/edit?usp=drive_link",
@@ -246,7 +246,7 @@ Chatbot API Integrated, Audio recorder and player created for voice notes using 
   {
     id: 5,
     title: "Soulflag Dating App (Sparktech Agency)",
-    tech: "Expo React Native, TailwindCSS",
+    tech: "React Native, Expo, Tailwind CSS",
     description: `Developed the Mobile Frontend of a Tinder-like application for an overseas client which provides dating services with On-boarding, Authentication, Profile Creation, Swipe, Match, Chatting features and find people by Events. Used TWRNC for styling with tailwindCSS.`,
     video:
       "https://drive.google.com/file/d/1ZgSVixPls6Ragd7TVNMfd2AoQFp707U4/view",
@@ -254,7 +254,7 @@ Chatbot API Integrated, Audio recorder and player created for voice notes using 
   {
     id: 4,
     title: "AirShip Send (Sparktech Agency)",
-    tech: "Expo React Native, TailwindCSS, Redux Toolkit",
+    tech: "React Native, Expo, Tailwind CSS, Redux Toolkit",
     description: `Developed the Mobile Frontend a Pathao-like application for an overseas client which provides multiple
 services- Food Delivery, Shopping, Errands, Pickup and Delivery, Ride sharing with On-boarding, Auth, Cart and 
 Order Management. Used TWRNC for styling with tailwindCSS. State and Data Management using Redux-Toolkit and Async Storage. Used community UI libraries such as Reanimated Carousel, Slider, Picker-Select, OTP-Entry`,
@@ -264,13 +264,13 @@ Order Management. Used TWRNC for styling with tailwindCSS. State and Data Manage
   {
     id: 3,
     title: "ManageResto (Threesquare)",
-    tech: "Angular, Bootstrap, SASS, .Net Core, Postgres",
+    tech: "Angular, Bootstrap, Sass, ASP.NET Core, PostgreSQL, Figma",
     description: `A Multi tenant POS application where you can register orders, customize, put on hold, make payment. A terminal Dashboard to have a clear picture on on-going orders and an overall summary. An admin section to make changes in the menu items, categories, variations etc.`,
   },
   {
     id: 2,
     title: "Property Buy Sell Web App (Personal)",
-    tech: "NextJS, TailwindCSS",
+    tech: "Next.js, Tailwind CSS, Formik",
     description: `A Front-End practice of Web application using NextJS where properties are listed, can be viewed, filtered, get started with email, showcase users, clients and reviews using beautiful caroussel. Login and Signup pages were implemented with form validation using Formik. The application has been styled using TailwindCSS with a modern look and have been made responsive for Mobile devices as well. The application is hosted on Vercel.`,
     repo: "https://github.com/RafidRisun/Property-buy-website",
     live: "https://property-buy-website.vercel.app/main/buy",
@@ -278,7 +278,7 @@ Order Management. Used TWRNC for styling with tailwindCSS. State and Data Manage
   {
     id: 1,
     title: "Doctor Appointment Management System",
-    tech: "Nextjs, Tailwind CSS, Axios",
+    tech: "Next.js, TypeScript, Tailwind CSS, Axios",
     description: `An advanced, full-stack web application for managing doctor appointments, built with Next.js, TypeScript, Tailwind CSS, and Axios. This system provides seamless experiences for both patients and doctors, including authentication, dashboards, appointment booking, notifications, and more.`,
     repo: "https://github.com/RafidRisun/Doctor-Appointment-Management-System-HISHABEE",
     live: "https://doctor-appointment-management-syste-virid.vercel.app/",

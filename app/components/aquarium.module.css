@@ -1,26 +1,11 @@
-.aquarium {
-  container-type: inline-size;
-  max-width: none;
-  max-height: none;
-  margin: auto;
-  border: 0;
-  padding: 0;
-  opacity: 0;
-  overflow: visible;
-  color: #fff7da;
-  background: transparent;
-  font: inherit;
-}
-.aquarium::backdrop { background: transparent; }
-.aquarium header {
-  position: absolute;
-  bottom: calc(100% + 1.1dvh);
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  gap: 6px;
-}
+.aquarium { color: #fff7da; }
 .aquarium button {
+  position: absolute;
+  z-index: 1;
+  top: 67%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid #cead6f;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -31,18 +16,15 @@
   min-height: min(40px, 6.6dvh);
   min-width: 7.4em;
   padding: min(0.68em, 1dvh) 1.05em;
-  background: var(--paper);
-  color: var(--text);
-  box-shadow: 0 3px 14px #17252840;
   cursor: pointer;
+  box-shadow: 0 3px 14px #17252840;
+  background: #124d4c;
+  color: #fff8dd;
 }
-.aquarium button:first-child { background: #124d4c; color: #fff8dd; }
-.aquarium button:first-child svg { color: #ffc269; }
+.aquarium button svg { color: #ffc269; font-size: 1.23em; }
 .aquarium button:disabled { cursor: default; }
 .aquarium button:enabled:hover { background: #fbdb9a; color: #143732; }
 .aquarium button:enabled:hover svg { color: inherit; }
-.aquarium button svg { font-size: 1.23em; }
-.glass { height: 67%; }
 .plaque {
   position: absolute;
   inset: 67% 1% auto;
@@ -61,21 +43,10 @@
   visibility: hidden;
   transition: opacity 220ms, visibility 220ms;
 }
-.aquarium[data-arrived] .plaque {
+[data-arrived] .plaque {
   opacity: 1;
   visibility: visible;
   transition: opacity 880ms 1.4s, visibility 0s 1.4s;
-}
-.plaque h2 {
-  font: bold max(22px, 5.35cqw)/1.06 Georgia, serif;
-  letter-spacing: -0.04em;
-}
-.plaque h2::before, .plaque h2::after {
-  content: "✦";
-  color: #ffcf81;
-  vertical-align: middle;
-  margin-inline: 2cqw;
-  font-size: 0.53em;
 }
 .interests {
   display: flex;
@@ -87,12 +58,9 @@
 }
 .interests li { display: flex; align-items: center; gap: 0.42em; }
 .interests svg { color: var(--action); font-size: 1.19em; }
-.plaque .interests { font-size: max(13px, 2.79cqw); margin: 3cqw auto 0; }
+.plaque .interests { font-size: max(13px, 2.79cqw); margin: max(12px, 2cqw) auto 0; }
 .plaque .interests svg { color: #ffce83; }
 .aquarium :focus-visible { outline: 2px solid #ffdb8c; outline-offset: 2px; }
-@media (min-aspect-ratio: 5/4) {
-  .aquarium header { bottom: auto; top: 0; left: calc(50% - 46vw); width: 92vw; }
-}
 @media (max-aspect-ratio: 3/4) {
   .plaque { max-height: calc(48dvh - 19.55cqw); padding: 5cqw 4cqw; }
 }
@@ -103,12 +71,11 @@
     transform: translateX(-50%);
     padding: 10px 14px;
   }
-  .plaque .interests { gap: 0.45em 0.8em; margin-top: 8px; }
+  .plaque .interests { gap: 0.45em 0.8em; margin-top: 17px; }
 }
 @media (max-height: 520px) {
-  .aquarium header { bottom: auto; top: 6%; }
   .aquarium button { min-height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .aquarium[data-arrived] .plaque { transition: opacity 220ms; }
+  [data-arrived] .plaque { transition: opacity 220ms; }
 }

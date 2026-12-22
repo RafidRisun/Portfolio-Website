@@ -1,12 +1,11 @@
-import { useEffect, useRef, useState, type Ref } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { FiArrowLeft, FiArrowUpRight, FiAward, FiBookOpen, FiBriefcase, FiCalendar, FiCamera, FiChevronRight, FiCoffee, FiCompass,
-  FiEdit3, FiEye, FiFilm, FiFolder, FiGrid, FiHeart, FiHome, FiImage, FiMapPin, FiMail,
-  FiLayout, FiSearch, FiSmartphone, FiTool, FiTruck, FiTv, FiX } from "react-icons/fi";
-import { projectFields, projects } from "../data";
-import { ProjectLinks } from "./portfolio-dialog";
+  FiEdit3, FiEye, FiFilm, FiFolder, FiHeart, FiHome, FiImage, FiMapPin, FiMail,
+  FiLayout, FiSearch, FiSmartphone, FiTool, FiTruck, FiTv } from "react-icons/fi";
+import { projectFields, projects, type Project } from "../data";
+import { SectionDialog, type SectionProps } from "./section-dialog";
 import styles from "./project-screen.module.css";
 
-type Project = (typeof projects)[number];
 const icons: Record<number, typeof FiFolder> = {
   9: FiTool, 10: FiSearch, 11: FiFilm, 12: FiBookOpen, 13: FiMail, 14: FiEye,
   15: FiCamera, 16: FiTv, 17: FiEdit3, 18: FiImage, 19: FiMapPin,
@@ -14,87 +13,96 @@ const icons: Record<number, typeof FiFolder> = {
   8: FiBriefcase, 7: FiCompass, 6: FiAward, 5: FiHeart,
   4: FiTruck, 3: FiCoffee, 2: FiHome, 1: FiCalendar,
 };
+const colors = ["#ffc16c", "#80c9ff", "#87dbab", "#ff94b5", "#b6a2ff", "#ff976c", "#5adaca", "#8da9ff"];
 
 function Folder({ id }: { id: number }) {
   const Icon = icons[id] ?? FiFolder;
-  return <span aria-hidden="true" className={styles.folder}><Icon /></span>;
+  return <span aria-hidden="true" className={styles.folder} style={{ color: colors[(id - 1) % colors.length] }}><Icon /></span>;
 }
 
-// Set native autofocus before showModal runs. Otherwise iOS can focus the
-// first form control and open the filter picker during the original tap.
-function initialHeading(heading: HTMLHeadingElement | null) {
-  if (heading) heading.autofocus = true;
+function ProjectLinks({ project }: { project: Project }) {
+  const destinations = [
+    [project.liveLabel ?? "Visit site", project.live], ["App Store", project.appstore],
+    ["Video demo", project.video], ["GitHub", project.repo],
+  ];
+  return destinations.map(([title, url]) => url && (
+    <a key={title} href={url} target="_blank" rel="noopener noreferrer">
+      {title} <FiArrowUpRight aria-hidden />
+    </a>
+  ));
 }
 
-export function ProjectScreen({ ref, onExit, onClose }: {
-  ref: Ref<HTMLDialogElement>;
-  onExit: () => void;
-  onClose: () => void;
-}) {
+export function ProjectScreen(props: SectionProps) {
   const [selected, select] = useState<Project | null>(null);
   const [field, setField] = useState("All work");
   const files = useRef<HTMLDivElement>(null);
   const visible = projects.filter(project => field === "All work" || field === (project.field ?? "Software"));
   const back = useRef<HTMLButtonElement>(null);
   const lastFolder = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (selected) back.current?.focus();
-    else lastFolder.current?.focus({ preventScroll: true });
+  const scrollPosition = useRef(0);
+
+  useLayoutEffect(() => {
+    if (selected) {
+      back.current?.focus({ preventScroll: true });
+    } else if (files.current && lastFolder.current) {
+      files.current.scrollTop = scrollPosition.current;
+      lastFolder.current.focus({ preventScroll: true });
+      lastFolder.current.scrollIntoView({ block: "nearest" });
+    }
   }, [selected]);
 
+  function showGrid() {
+    select(null);
+  }
+
+  const controls = selected ? (
+    <button className={styles.back} ref={back} onClick={showGrid}>
+      <FiArrowLeft aria-hidden /> All projects
+    </button>
+  ) : (
+    <select className={styles.filter} aria-label="Filter projects" value={field} onChange={event => {
+      setField(event.target.value);
+      if (files.current) files.current.scrollTop = 0;
+    }}>
+      {["All work", ...projectFields].map(option => <option key={option}>{option}</option>)}
+    </select>
+  );
+
   return (
-    <dialog ref={ref} className={styles.screen} aria-label="Projects" onClose={onClose}
-      onCancel={event => { event.preventDefault(); onExit(); }}
-      onClick={event => { if (event.target === event.currentTarget) onExit(); }}>
-      <div className={styles.desktop}>
-        <header>
-          {selected ? (
-            <button ref={back} onClick={() => select(null)} aria-label="All projects">
-              <FiArrowLeft aria-hidden /> Projects
-            </button>
-          ) : (
-            <h2 ref={initialHeading} tabIndex={-1}><FiGrid aria-hidden /> Projects <small>({visible.length})</small></h2>
-          )}
-          {!selected && (
-            <select aria-label="Filter projects" value={field} onChange={event => {
-              setField(event.target.value);
-              if (files.current) files.current.scrollTop = 0;
-            }}>
-              {["All work", ...projectFields].map(option => <option key={option}>{option}</option>)}
-            </select>
-          )}
-          <button className={styles.close} onClick={onExit} aria-label="Close projects and go back to room" title="Back to room">
-            <span>Back to room</span><FiX aria-hidden />
-          </button>
-        </header>
-        <div ref={files} className={styles.files} hidden={!!selected} role="region" aria-label="Project folders" tabIndex={0}>
-          {visible.map(project => project.field === "UI/UX" && project.live ? (
-            <a key={project.id} className={styles.item} href={project.live} target="_blank" rel="noopener noreferrer"
-              aria-label={`${project.title} on Behance (opens in a new tab)`}>
-              <Folder id={project.id} />
-              <span>{project.title}</span>
-              <small>Behance <FiArrowUpRight aria-hidden /></small>
-            </a>
-          ) : (
-            <button key={project.id} className={styles.item} onClick={event => {
-              lastFolder.current = event.currentTarget;
-              select(project);
-            }}>
-              <Folder id={project.id} />
-              <span>{project.title.split(" (")[0]}</span>
-              <FiChevronRight aria-hidden />
-            </button>
+    <SectionDialog {...props} section="Projects" count={selected ? undefined : visible.length}
+      tools={controls} onBack={selected ? showGrid : props.onExit}>
+      <div ref={files} className={styles.scroll} hidden={!!selected} role="region" aria-label="Project grid" tabIndex={0}>
+        <ul className={styles.grid}>
+          {visible.map(project => (
+            <li key={project.id}>
+              <button className={styles.item} aria-label={project.title} onClick={event => {
+                lastFolder.current = event.currentTarget;
+                scrollPosition.current = files.current?.scrollTop ?? 0;
+                select(project);
+              }}>
+                <span className={styles.meta}>
+                  <Folder id={project.id} />
+                  {project.field ?? "Software"}
+                  <FiChevronRight aria-hidden />
+                </span>
+                <strong>{project.title.split(" (")[0]}</strong>
+                <span className={styles.stack}>{project.tech}</span>
+              </button>
+            </li>
           ))}
-        </div>
-        {selected && (
-          <article aria-live="polite" tabIndex={0}>
+        </ul>
+      </div>
+      {selected && (
+        <div className={styles.scroll} role="region" aria-label="Project details" tabIndex={0}>
+          <article className={styles.detail} aria-live="polite">
+            <span className={styles.meta}><Folder id={selected.id} />{selected.field ?? "Software"}</span>
             <h3>{selected.title}</h3>
-            <small>{selected.tech}</small>
-            <p>{selected.description}</p>
+            <div className={styles.stack}>{selected.tech}</div>
+            {selected.description.split(/\n\n/).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
             <ProjectLinks project={selected} />
           </article>
-        )}
-      </div>
-    </dialog>
+        </div>
+      )}
+    </SectionDialog>
   );
 }

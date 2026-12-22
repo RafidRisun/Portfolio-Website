@@ -3,7 +3,7 @@ import { roomOrbit } from "./orbit";
 import { roomPicking } from "./picking";
 import { hoverOutline } from "./outline";
 import { roomLighting } from "./lighting";
-import type { Section } from "../components/portfolio-dialog";
+import type { Section } from "../components/section-dialog";
 import { focusView } from "./focus";
 import { sectionButtons } from "./section-button";
 import { canvasMap, depth, height, panel, pi, width } from "./model";
@@ -172,7 +172,7 @@ export function mountRoom(canvas: HTMLCanvasElement, labels: HTMLElement, onRead
   room.shelf.clipRows(renderer);
   const floorShadows = groundShadow(scene);
   const views = {
-    Projects: focusView(camera, orbit.target, room.screen, reducedMotion),
+    Projects: focusView(camera, orbit.target, room.screen, reducedMotion, "cover"),
     Experience: focusView(camera, orbit.target, room.shelf, reducedMotion, 0.62),
     "About Me": focusView(camera, orbit.target, { plane: room.mirror, width: 1, height: 1 }, reducedMotion, 0.81, 0.88),
     Contact: focusView(camera, orbit.target, room.printOutput, reducedMotion, 0.91, 0.87),
