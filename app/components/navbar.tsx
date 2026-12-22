@@ -1,9 +1,9 @@
 'use client';
 import { useState } from 'react';
 import { dotFont } from '../font/localFonts';
-//import { PiHamburger } from "react-icons/pi";
 import { RxHamburgerMenu } from 'react-icons/rx';
 import DarkMode from './dark-mode';
+import { cvUrl } from '../profile';
 
 export default function Navbar({
 	dark,
@@ -13,14 +13,6 @@ export default function Navbar({
 	setDark: (dark: boolean) => void;
 }) {
 	const [hamburgerOpen, setHamburgerOpen] = useState(false);
-
-	const clickOnBurger = () => {
-		if (hamburgerOpen) {
-			setHamburgerOpen(false);
-		} else {
-			setHamburgerOpen(true);
-		}
-	};
 
 	return (
 		<nav
@@ -39,7 +31,7 @@ export default function Navbar({
 						<DarkMode dark={dark} setDark={setDark} />
 					</li>
 					<li className="flex items-center">
-						<a href="/Rafid_s_Resume.pdf" download className="hover:underline">
+						<a href={cvUrl} download className="hover:underline">
 							Download CV
 						</a>
 					</li>
@@ -51,9 +43,9 @@ export default function Navbar({
 				</ul>
 				<button
 					className="flex md:hidden"
-					onClick={() => {
-						clickOnBurger();
-					}}
+					aria-label="Menu"
+					aria-expanded={hamburgerOpen}
+					onClick={() => setHamburgerOpen(open => !open)}
 				>
 					<RxHamburgerMenu className="text-lg" />
 				</button>
@@ -66,7 +58,7 @@ export default function Navbar({
 						</li>
 						<li>
 							<a
-								href="/Rafid_s_Resume.pdf"
+								href={cvUrl}
 								download
 								className="hover:underline"
 								onClick={() => setHamburgerOpen(false)}

@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { MdDarkMode } from "react-icons/md";
 import { AiFillSun } from "react-icons/ai";
 

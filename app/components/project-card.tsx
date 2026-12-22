@@ -1,26 +1,18 @@
 import React from "react";
 import { dotFont } from "../font/localFonts";
+import type { Project } from "../data";
 
 export default function ProjectCard({
   project,
   dark,
 }: {
-  project: {
-    id: number;
-    title: string;
-    tech: string;
-    description: string;
-    repo?: string;
-    video?: string;
-    live?: string;
-    appstore?: string;
-  };
+  project: Project;
   dark: boolean;
 }) {
   return (
     <div
       key={project.id}
-      className={`p-4 flex flex-col justify-between rounded h-140 lg:h-120 ${
+      className={`p-4 flex flex-col justify-between rounded min-h-80 ${
         dark ? "bg-gray-800" : "bg-black"
       }`}
     >
@@ -29,7 +21,7 @@ export default function ProjectCard({
           {project.title}
         </h2>
         <h2 className="text-sm sm:text-lg">{project.tech}</h2>
-        <p className="mt-2 text-sm sm:text-md text-justify">
+        <p className="mt-2 text-sm sm:text-md whitespace-pre-line">
           {project.description}
         </p>
       </div>
@@ -49,7 +41,7 @@ export default function ProjectCard({
         )}
         {project.live && (
           <a href={project.live} className="text-sm text-white hover:underline">
-            Live
+            {project.liveLabel ?? "Live"}
           </a>
         )}
         {project.appstore && (

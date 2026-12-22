@@ -1,91 +1,195 @@
-import { FaReact } from "react-icons/fa";
-import { RiNextjsFill } from "react-icons/ri";
-import { FaAngular } from "react-icons/fa";
+import type { IconType } from "react-icons";
+import { FaAngular, FaBootstrap, FaCss3, FaDatabase, FaFigma, FaHtml5, FaJs, FaPython, FaReact, FaSass, FaUnity, FaWordpress } from "react-icons/fa";
+import { FiCamera, FiCode, FiEdit3, FiFeather, FiFileText, FiGrid, FiHeadphones, FiLayers, FiLock, FiSearch, FiZap } from "react-icons/fi";
+import { RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
 import { AiOutlineDotNet } from "react-icons/ai";
-import { SiNestjs } from "react-icons/si";
-import { FaBootstrap } from "react-icons/fa";
-import { FaSass } from "react-icons/fa";
-import { FaHtml5 } from "react-icons/fa";
-import { RiTailwindCssFill } from "react-icons/ri";
-import { FaCss3 } from "react-icons/fa";
-import { FaJs } from "react-icons/fa";
-import { FaFigma } from "react-icons/fa";
-import { SiFirebase } from "react-icons/si";
-import { SiTypescript } from "react-icons/si";
+import {
+  SiAdobeillustrator, SiAdobeindesign, SiAdobepremierepro, SiAxios, SiCaddy, SiCplusplus, SiDocker,
+  SiExpo, SiFastapi, SiFfmpeg, SiFirebase, SiFormik, SiGooglegemini, SiLangchain, SiNestjs,
+  SiPostgresql, SiPydantic, SiReactquery, SiRedux, SiTypescript, SiVercel,
+} from "react-icons/si";
 
 export const titleList = [
-  "FRONTEND DEVELOPER",
-  "REACT DEVELOPER",
+  "SOFTWARE DEVELOPER",
   "REACT NATIVE DEVELOPER",
-  "NEXT.JS DEVELOPER",
-  "NESTJS DEVELOPER",
-  ".NET DEVELOPER",
+  "WEB DEVELOPER",
   "UI/UX DESIGNER",
+  "ILLUSTRATOR",
+  "FIELD RESEARCHER",
 ];
 
-export const skills = [
-  { id: 1, icon: <FaReact className="text-4xl sm:text-6xl" />, label: "React" },
+function group(name: string, entries: [string, IconType][]) {
+  return {
+    name,
+    items: entries.map(([label, Icon]) => ({
+      id: label, label, icon: <Icon className="text-4xl sm:text-6xl" aria-hidden />,
+    })),
+  };
+}
+
+export const skillGroups = [
+  group("React & Next.js", [
+    ["React", FaReact], ["Next.js", RiNextjsFill], ["TypeScript", SiTypescript], ["JavaScript", FaJs],
+    ["Tailwind CSS", RiTailwindCssFill], ["Zustand", FiLayers], ["Formik", SiFormik], ["Axios", SiAxios],
+  ]),
+  group("React Native & Expo", [
+    ["React Native", FaReact], ["Expo", SiExpo], ["TanStack Query", SiReactquery], ["Redux Toolkit", SiRedux],
+    ["RTK Query", SiRedux], ["AsyncStorage", FaDatabase], ["SecureStore", FiLock], ["Expo Audio", FiHeadphones],
+  ]),
+  group("Angular & .NET", [
+    ["Angular", FaAngular], ["Bootstrap", FaBootstrap], ["Sass", FaSass],
+    ["C#", FiCode], [".NET", AiOutlineDotNet], ["ASP.NET Core", AiOutlineDotNet], ["SignalR", FiZap],
+    ["REST APIs", FiCode], ["PostgreSQL", SiPostgresql],
+  ]),
+  group("NestJS & TypeScript", [
+    ["NestJS", SiNestjs], ["TypeScript", SiTypescript], ["REST APIs", FiCode],
+  ]),
+  group("WordPress & web publishing", [
+    ["WordPress CMS", FaWordpress], ["HTML", FaHtml5], ["CSS", FaCss3],
+  ]),
+  group("Python & AI", [
+    ["Python", FaPython], ["FastAPI", SiFastapi], ["Pydantic", SiPydantic], ["LangChain", SiLangchain], ["RAG", FiSearch],
+    ["Gemini API", SiGooglegemini], ["OCR", FiFileText], ["AI-assisted workflows", FiLayers],
+  ]),
+  group("Data & search", [
+    ["PostgreSQL", SiPostgresql], ["PostGIS", FaDatabase], ["pgvector", FaDatabase], ["Qdrant", FaDatabase],
+    ["BM25", FiSearch], ["BGE embeddings", FiSearch], ["Firebase", SiFirebase], ["Oracle", FaDatabase],
+    ["SQL Server Management Studio", FaDatabase],
+  ]),
+  group("Deployment & media", [
+    ["Docker", SiDocker], ["Docker Compose", SiDocker], ["Vercel", SiVercel], ["Caddy", SiCaddy],
+    ["FFmpeg", SiFfmpeg], ["FFprobe", FiSearch], ["tus", FiFileText], ["NAS", FaDatabase],
+  ]),
+  group("Games & interactive systems", [
+    ["Unity", FaUnity], ["C#", FiCode], ["C++", SiCplusplus],
+  ]),
+  group("Design & illustration", [
+    ["Figma", FaFigma], ["Adobe Illustrator", SiAdobeillustrator], ["Adobe InDesign", SiAdobeindesign],
+    ["Premiere Pro", SiAdobepremierepro], ["UI/UX design", FiGrid], ["Brand design", FiEdit3],
+    ["Editorial layout", FiFileText], ["Proofreading", FiEdit3], ["Narrative illustration", FiFeather],
+  ]),
+  group("Research & documentation", [
+    ["Field interviews", FiEdit3], ["Usability studies", FiSearch], ["Field documentation", FiFileText],
+    ["Photography", FiCamera],
+  ]),
+];
+
+export const skills = Array.from(new Map(skillGroups.flatMap(group => group.items).map(item => [item.id, item])).values());
+
+export type Project = {
+  id: number;
+  title: string;
+  tech: string;
+  description: string;
+  field?: "Design" | "Research";
+  live?: string;
+  liveLabel?: string;
+  repo?: string;
+  video?: string;
+  appstore?: string;
+};
+
+export const projects: Project[] = [
   {
-    id: 2,
-    icon: <FaReact className="text-4xl sm:text-6xl" />,
-    label: "React Native",
+    id: 9,
+    title: "Elakar Technician (Local Orchestra)",
+    tech: "React Native, Expo, TanStack Query, ASP.NET Core 10, PostgreSQL, PostGIS, pgvector, Python, FastAPI, Gemini API, Docker, Caddy, Vercel",
+    description: `I co-developed a Bangla-first app that helps households find and call verified electricians and appliance technicians. PostGIS ranks nearby technicians within a 500-metre radius. The app supports both Bangla and English.
+
+I built the REST APIs in layers, with session authentication, profiles, image uploads and badges verified by administrators.
+
+For the training tools, I combined OCR and PDF processing with retrieval-augmented generation (RAG). The system uses FastAPI, Gemini and pgvector to turn bilingual learning materials into quizzes and evaluate answers.`,
+    live: "https://elakar-technician.vercel.app/",
   },
   {
-    id: 3,
-    icon: <RiNextjsFill className="text-4xl sm:text-6xl" />,
-    label: "Next.js",
+    id: 10,
+    title: "AI Business Development Copilot",
+    tech: "React, Next.js, Python, FastAPI, Pydantic, PostgreSQL, LangChain, Qdrant, BGE embeddings, BM25, Docker, Docker Compose, Vercel",
+    description: `I built a prospect research and CRM platform that ranks sales leads against four evidence-based criteria. Teams can review the evidence behind each ranking, draft personalized outreach and approve messages before sending.
+
+The retrieval pipeline combines semantic search with BM25 keyword matching. It achieved 94.44% retrieval recall on a synthetic benchmark.
+
+The REST APIs support pipeline management, follow-up scheduling and audit trails. I validated the workflows with 185 automated tests.`,
+    live: "https://ai-business-development-copilot.vercel.app/",
   },
   {
-    id: 4,
-    icon: <RiTailwindCssFill className="text-4xl sm:text-6xl" />,
-    label: "Tailwind CSS",
+    id: 11,
+    title: "Ogopogo Studios Platform (In progress)",
+    tech: "Next.js, React, TypeScript, Tailwind CSS, Zustand, ASP.NET Core, PostgreSQL, SignalR, FFmpeg, FFprobe, tus, Docker, NAS",
+    description: `I survey animators and directors about how they edit and review episodes. Their feedback guides three connected tools that share sign-in, role-based permissions and real-time updates.
+
+Workspace manages staffing, schedules, performance, approvals, task boards and Gantt charts. Moodboard links tasks to visual plans with sticky notes and connectors. SceneFlow lets editors work in a browser, leave frame-specific feedback and track revisions.
+
+I’m building resumable uploads, authenticated video seeking and background media processing. The Docker deployment runs on network-attached storage and keeps the API and database on a private network.`,
+    live: "https://khp-demo.vercel.app/",
+    liveLabel: "Open demo",
   },
-  {
-    id: 5,
-    icon: <FaAngular className="text-4xl sm:text-6xl" />,
-    label: "Angular",
-  },
-  {
-    id: 6,
-    icon: <SiNestjs className="text-4xl sm:text-6xl" />,
-    label: "Nest.js",
-  },
-  {
-    id: 7,
-    icon: <AiOutlineDotNet className="text-4xl sm:text-6xl" />,
-    label: ".NET",
-  },
-  {
-    id: 8,
-    icon: <FaBootstrap className="text-4xl sm:text-6xl" />,
-    label: "Bootstrap",
-  },
-  { id: 9, icon: <FaSass className="text-4xl sm:text-6xl" />, label: "Sass" },
-  { id: 10, icon: <FaHtml5 className="text-4xl sm:text-6xl" />, label: "HTML" },
-  { id: 11, icon: <FaCss3 className="text-4xl sm:text-6xl" />, label: "CSS" },
   {
     id: 12,
-    icon: <FaJs className="text-4xl sm:text-6xl" />,
-    label: "JavaScript",
+    title: "Shoronkholar Golpo (Oxfam)",
+    field: "Design",
+    tech: "Local Orchestra · Field interviews, art direction, narrative illustration",
+    description: "I interviewed residents in Sharankhola about Cyclone Sidr and its aftermath. I helped direct the comic and illustrated pages that weave their accounts together with folklore from the Sundarbans.",
+    live: "https://www.behance.net/gallery/253468331/Shoronkholar-Golpo-Comic-Illustration",
+    liveLabel: "View illustrations",
   },
   {
     id: 13,
-    icon: <SiTypescript className="text-4xl sm:text-6xl" />,
-    label: "TypeScript",
+    title: "Born in a Camp (2025 Venice Architecture Biennale)",
+    field: "Research",
+    tech: "Local Orchestra · Field research, spatial prototyping, exhibition installation",
+    description: "I visited a Rohingya refugee camp to collect letters from residents, including children. Working with architect Rizvi Hassan, I explored ways to use movement in the installation, planned how to present the letters, coordinated stationery and helped assemble the exhibition.",
+    live: "https://www.labiennale.org/en/architecture/2025/collective/born-camp",
+    liveLabel: "View exhibition",
   },
   {
     id: 14,
-    icon: <SiFirebase className="text-4xl sm:text-6xl" />,
-    label: "Firebase",
+    title: "Child Sight Foundation (CSF Global)",
+    tech: "Local Orchestra · Program documentation, web development · August 2026 – Present",
+    description: "I documented activities during a visit to the CSF Centre and reviewed program reports. I’m using that material to update the foundation’s website so visitors can understand its work, see the impact of its partnerships and find ways to donate.",
+    live: "https://csf-global.vercel.app/",
   },
   {
     id: 15,
-    icon: <FaFigma className="text-4xl sm:text-6xl" />,
-    label: "Figma",
+    title: "Specialized ENT and Vertigo Centre",
+    field: "Design",
+    tech: "Brand identity, bilingual print design, portrait photography · April 2026",
+    description: "I designed the centre’s logo and clinical stationery in Bangla and English, with a focus on clear communication with patients. I also photographed the team on site, taking individual portraits and group photographs.",
+    live: "https://www.behance.net/gallery/250503449/Graphic-Branding-of-Specialized-ENT-and-Vertigo-Centre",
+    liveLabel: "View identity",
   },
-];
-
-export const projects = [
+  {
+    id: 16,
+    title: "Beyond Buttons (Undergraduate thesis)",
+    field: "Research",
+    tech: "American International University-Bangladesh · Usability research, observation, questionnaires",
+    description: "My team studied how people use a swipe-based interface for a television remote. We observed participants using the controls and collected questionnaire responses. We used that feedback to refine the volume and power controls.",
+  },
+  {
+    id: 17,
+    title: "Where There Is No Therapist (GLM CPR)",
+    field: "Design",
+    tech: "Local Orchestra · Manuscript editing and proofreading",
+    description: "I reorganized sections, edited the text and proofread the final manuscript of a disability care guide for families, caregivers and community health workers.",
+  },
+  {
+    id: 18,
+    title: "Keep Clean Posters",
+    field: "Design",
+    tech: "Local Orchestra · Civic illustration, Bangla public information",
+    description: "I illustrated Bangla posters about littering and the loss of children’s playgrounds.",
+    live: "https://www.behance.net/gallery/218724023/Keep-Clean-Posters",
+    liveLabel: "View posters",
+  },
+  {
+    id: 19,
+    title: "Ek Bag Cox’s Bazar",
+    field: "Design",
+    tech: "Local Orchestra · Hand-drawn 2D animation",
+    description: "I illustrated flipbooks released by Ek Bag Cox’s Bazar, a brand and merchandise project inspired by the coastal city.",
+    live: "https://www.behance.net/gallery/218723457/Coxs-Bazar-Animation",
+    liveLabel: "View animation",
+  },
   {
     id: 8,
     title: "Abdullah and Associates Law Firm Website (Freelance)",
@@ -99,7 +203,7 @@ export const projects = [
     tech: "Expo React Native, TailwindCSS, Redux Toolkit",
     description: `Refactored the Mobile Frontend and Integrated RESTful APIs of an existing project designed to support
 personal development and continuous learning for an overseas client with Authentication, Stripe payment for
-subscription, Viewing and Creating tasks. Used RTK-Query for API communication State and Data Management using Redux-Toolkit, Async Storage and Expo Secure-Storage {\n}
+subscription, Viewing and Creating tasks. Used RTK-Query for API communication State and Data Management using Redux-Toolkit, Async Storage and Expo Secure-Storage.
 Chatbot API Integrated, Audio recorder and player created for voice notes using Expo-Audio`,
     appstore: "https://apps.apple.com/us/app/dreams-compass/id6755804710",
   },
@@ -131,7 +235,7 @@ Order Management. Used TWRNC for styling with tailwindCSS. State and Data Manage
   },
   {
     id: 3,
-    title: "ManageResto (ThreeSquare)",
+    title: "ManageResto (Threesquare)",
     tech: "Angular, Bootstrap, SASS, .Net Core, Postgres",
     description: `A Multi tenant POS application where you can register orders, customize, put on hold, make payment. A terminal Dashboard to have a clear picture on on-going orders and an overall summary. An admin section to make changes in the menu items, categories, variations etc.`,
   },
@@ -153,23 +257,4 @@ Order Management. Used TWRNC for styling with tailwindCSS. State and Data Manage
   },
 ];
 
-export const experiences = [
-  {
-    id: 1,
-    company: "Sparktech Agency -- Betopia Group",
-    role: "React Native Developer",
-    period: "September 2025 - February 2026",
-  },
-  {
-    id: 2,
-    company: "ThreeSquare",
-    role: "Software Developer Intern",
-    period: "June 2025 - August 2025",
-  },
-  {
-    id: 3,
-    company: "Aronnyo Jon",
-    role: "Illustrator of the company released comic book Shoronkholar Golpo",
-    period: "February 2024 - August 2024",
-  },
-];
+export { experiences } from "./experience";

@@ -1,0 +1,137 @@
+.printer {
+  container-type: inline-size;
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+  opacity: 0;
+  font: inherit;
+  background: transparent;
+  color: #322b29;
+}
+.printer::backdrop { background: transparent; }
+.printer::before {
+  content: "";
+  position: absolute;
+  left: 37%;
+  top: 17.1%;
+  transform: translateY(-50%);
+  width: 2cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #8cfec8;
+  box-shadow: 0 0 2cqw #44ffab, 0 0 0 0.45cqw #221e23;
+}
+.printer[data-arrived]::before { animation: printing 460ms ease-in-out 5; }
+@keyframes printing {
+  50% { opacity: 0.23; }
+}
+.printer button {
+  position: absolute;
+  top: 12%;
+  right: min(0px, calc(50cqw - 45vw));
+  background: var(--paper);
+  color: var(--text);
+  border-radius: 2em;
+  font-size: clamp(13px, 3.6cqw, 22px);
+  font-weight: 720;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  cursor: pointer;
+  min-height: 40px;
+  padding: 0.7em 1em;
+  box-shadow: 0 4px 15px #22162140;
+}
+.printer button svg { font-size: 1.2em; }
+.printer button:hover { color: var(--action); }
+.slot {
+  position: absolute;
+  inset: 34.06% 0 0;
+  overflow: clip;
+  filter: drop-shadow(1cqw 3cqw 2.4cqw #190d1466);
+}
+.slot::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5cqw;
+  background: linear-gradient(#281f2b9c, #fffbf222, transparent);
+  pointer-events: none;
+}
+.sheet {
+  background: linear-gradient(110deg, #fffdf7, #fff9e9);
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 6cqw 6cqw 3cqw;
+  transform: translateY(-101%);
+  transition: transform 320ms ease-in;
+  user-select: text;
+  border-radius: 0 0 1cqw 1cqw;
+}
+.printer[data-arrived] .sheet {
+  transform: translateY(0);
+  transition: none;
+  animation: feedPaper 2300ms cubic-bezier(.26,.08,.36,1) both;
+}
+/* Let the empty tray settle in view, then advance the sheet in roller passes. */
+@keyframes feedPaper {
+  0%, 9% { transform: translateY(-101%); }
+  18%, 21% { transform: translateY(-89%); }
+  34%, 37% { transform: translateY(-71%); }
+  50%, 53% { transform: translateY(-53%); }
+  66%, 69% { transform: translateY(-35%); }
+  82%, 85% { transform: translateY(-17%); }
+  100% { transform: translateY(0); }
+}
+.sheet header { text-align: center; border-bottom: 1px dashed #a4896c; padding-bottom: 3cqw; }
+.sheet h2 { font: bold 9.5cqw/1.12 Georgia, serif; letter-spacing: -0.05em; }
+.sheet p { margin-top: 1cqw; font-size: max(11px, 3.6cqw); font-weight: 700; letter-spacing: 0.06em; color: #745039; }
+.sheet small { display: block; font-size: max(11px, 3.3cqw); color: #745039; }
+.sheet ul { margin-top: 1cqw; }
+.sheet li + li { border-top: 1px solid #e0d4c3; }
+.sheet a {
+  display: grid;
+  grid-template-columns: 20cqw 1fr auto;
+  align-items: center;
+  gap: 1.5cqw;
+  font-size: max(12px, 3.8cqw);
+  min-height: max(39px, 12cqw);
+  padding-block: 2cqw;
+}
+.sheet span { color: #7d593f; font-weight: 600; font-size: 0.91em; }
+.sheet strong { overflow-wrap: anywhere; letter-spacing: -0.025em; }
+.sheet svg { color: #19665c; font-size: 1.2em; }
+.sheet a:hover { color: #19665c; text-decoration: underline; }
+.sheet:focus-visible { outline: 2px solid #19665c; outline-offset: -3px; }
+@container (max-width: 330px) {
+  .sheet { padding-block: 3.5cqw 2cqw; }
+  .sheet header { padding-bottom: 1.5cqw; }
+  .sheet a {
+    grid-template-columns: 1fr auto;
+    gap: 0.16em;
+    font-size: 13px;
+    line-height: 1.2;
+    min-height: 37px;
+    padding-block: 0.7cqw;
+  }
+  .sheet svg { grid-area: 1 / 2 / 3 / 3; }
+}
+@container (max-width: 220px) {
+  .sheet { padding-inline: 3cqw; }
+  .sheet a { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .printer[data-arrived]::before { animation: none; }
+  .printer .sheet { transition: none; }
+  /* One steady feed without the roller stops or blinking light. */
+  .printer[data-arrived] .sheet { animation: steadyFeed 1650ms ease-in-out both; }
+  @keyframes steadyFeed {
+    0%, 10% { transform: translateY(-101%); }
+    100% { transform: translateY(0); }
+  }
+}

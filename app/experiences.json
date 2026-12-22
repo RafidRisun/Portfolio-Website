@@ -1,0 +1,41 @@
+[
+  {
+    "id": 4,
+    "company": "Ogopogo Studios",
+    "role": "Software Developer (Research and Development)",
+    "period": "August 2026 – Present",
+    "location": "Banani",
+    "summary": "I built and rolled out Workspace and Moodboard for production planning. I survey animators and directors about their editing and feedback habits to improve SceneFlow, our episode review tool. I also explore AI-assisted development and prototype game mechanics and interactive systems in Unity with C#."
+  },
+  {
+    "id": 5,
+    "company": "Local Orchestra",
+    "role": "Project Collaborator",
+    "period": "May 2024 – Present",
+    "website": "https://www.localorchestra.org/",
+    "summary": "I work across field research, illustration and software. I interviewed residents for Shoronkholar Golpo, helped build the Born in a Camp exhibition and co-developed Elakar Technician. My other work includes the CSF Global website, a disability care guide, public awareness posters and hand-drawn flipbooks."
+  },
+  {
+    "id": 1,
+    "company": "Sparktech Agency -- Betopia Group",
+    "role": "Mobile Application Developer",
+    "period": "June 2025 – July 2026",
+    "location": "Mohakhali",
+    "summary": "I shipped React Native apps with Expo, turning designs into responsive interfaces and integrating REST APIs, Stripe payments and AI features. I worked with backend engineers from planning through deployment and met regularly with international clients to clarify requirements and review progress."
+  },
+  {
+    "id": 6,
+    "company": "Specialized ENT and Vertigo Centre",
+    "role": "Brand Designer and Photographer",
+    "period": "April 2026",
+    "summary": "I photographed hospital staff on site, taking individual portraits and group photos. I designed the centre’s logo and clinical stationery in Bangla and English to make patient information easier to read."
+  },
+  {
+    "id": 2,
+    "company": "Threesquare",
+    "role": "Software Developer Intern",
+    "period": "February 2025 – April 2025",
+    "location": "Banani",
+    "summary": "I designed the interface and built the frontend and admin dashboard for ManageResto using Angular. I contributed to the ASP.NET Core backend and database schema, explored tenant IDs for serving multiple restaurants from one application and studied SaaS architecture and the software development lifecycle."
+  }
+]
