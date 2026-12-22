@@ -181,6 +181,7 @@ export default function Home() {
         <ProjectScreen {...focusProps} />
       ) : focus === "Experience" ? (
         <ExperienceShelf {...focusProps} onHighlight={i => view.current?.highlightBook(i)}
+          onBook={(i, returned) => view.current?.focusBook(i, focusDialog.current!, returned)}
           onPage={page => view.current?.showShelf(page)} />
       ) : section === "About Me" ? (
         <AboutMirror {...focusProps} />

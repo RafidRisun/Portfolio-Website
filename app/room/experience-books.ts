@@ -116,6 +116,8 @@ export function experienceShelf(cabinet: T.Group) {
     return { book, label, lift: 0, page: -1, offset: 0 };
   });
   let position = -1, highlighted = -1;
+  let reader: { index: number; dialog: HTMLDialogElement; returned?: () => void } | null = null;
+  let progress = 0;
   function showPage(next: number) {
     if (position === next) return false;
     position = next;
@@ -141,6 +143,45 @@ export function experienceShelf(cabinet: T.Group) {
   showPage(0);
   return {
     plane, width, height, showPage,
+    focusBook(index: number, dialog: HTMLDialogElement, returned?: () => void) {
+      const changed = showPage(Math.floor(index / booksPerShelf));
+      reader = { index, dialog, returned };
+      highlighted = index;
+      return changed;
+    },
+    zoomBook(camera: T.OrthographicCamera, dt: number, w: number, h: number, reduced: boolean) {
+      if (!reader) return false;
+      const { index, dialog, returned } = reader;
+      const step = returned ? -dt / 760 : dt / 900;
+      progress = reduced ? (returned ? 0 : 1) : T.MathUtils.clamp(progress + step, 0, 1);
+      const t = T.MathUtils.smoothstep(progress, 0, 1);
+      const volume = volumes[index % volumes.length];
+      const x = volume.book.position.x, y = volume.offset;
+      // The camera already faces the shelf. Track the chosen spine as it
+      // moves to the centre, using the same projection for the open pages.
+      const zoom = 1 + 1.35 * t;
+      const pan = 1 - (1 - t) / zoom;
+      const pixels = h * camera.zoom / (camera.top - camera.bottom);
+      camera.translateX(x * pan);
+      camera.translateY(y * pan);
+      camera.zoom *= zoom;
+      const startWidth = pixels * width * bindings[index % booksPerShelf].width;
+      const scaleX = T.MathUtils.lerp(startWidth / w, 1, t);
+      const scaleY = T.MathUtils.lerp(pixels * pitch / h, 1, t);
+      const shift = pixels * (1 - t);
+      const style = dialog.style;
+      style.setProperty("--book-transform", t === 1 ? "none" :
+        `translate3d(${x * shift}px, ${-y * shift}px, 0) scale(${scaleX}, ${scaleY})`);
+      style.setProperty("--book-opacity", String(T.MathUtils.smoothstep(progress, 0.08, 0.32)));
+      style.setProperty("--book-turn", `${-180 * T.MathUtils.smoothstep(progress, 0.22, 0.96)}deg`);
+      style.setProperty("--book-ink", String(T.MathUtils.smoothstep(progress, 0.48, 0.92)));
+      if (returned && progress === 0) {
+        reader = null;
+        highlighted = -1;
+        returned();
+      }
+      return progress > 0 && progress < 1;
+    },
     clipRows(renderer: T.WebGLRenderer) {
       if (rowCount === 1) return;
       // Clip the moving books at the wooden rails, including their shadows.

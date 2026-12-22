@@ -3,7 +3,6 @@ export const location = "Dhaka, Bangladesh";
 
 export const contacts = [
   ["Email", "rafidhassanrisun@gmail.com", "mailto:rafidhassanrisun@gmail.com"],
-  ["Phone", "+880 1671 048227", "tel:+8801671048227"],
   ["Website", "me-rafidrisun.vercel.app", "https://me-rafidrisun.vercel.app/"],
   ["LinkedIn", "RafidRisun", "https://linkedin.com/in/RafidRisun"],
   ["GitHub", "RafidRisun", "https://github.com/RafidRisun"],

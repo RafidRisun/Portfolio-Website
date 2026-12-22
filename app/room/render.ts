@@ -254,7 +254,8 @@ export function mountRoom(canvas: HTMLCanvasElement, labels: HTMLElement, onRead
     camera.left = -camera.right;
     const focus = views[section];
     const progress = focus.update(dt, w, h);
-    const moving = rotating || (progress > 0 && progress < 1);
+    const zoomingBook = section === "Experience" && room.shelf.zoomBook(camera, dt, w, h, reducedMotion.matches);
+    const moving = rotating || zoomingBook || (progress > 0 && progress < 1);
     picking.setMoving(moving);
     const glowing = shading.highlight(picking.hovered, dt, reducedMotion.matches || moving);
     camera.updateProjectionMatrix();
@@ -344,6 +345,10 @@ export function mountRoom(canvas: HTMLCanvasElement, labels: HTMLElement, onRead
     },
     highlightBook(index: number) {
       room.shelf.highlight(index);
+      requestDraw();
+    },
+    focusBook(index: number, dialog: HTMLDialogElement, returned?: () => void) {
+      if (room.shelf.focusBook(index, dialog, returned)) masks.fill(-1);
       requestDraw();
     },
     showShelf(page: number) {
