@@ -182,7 +182,7 @@ export default function Home() {
       ) : focus === "Experience" ? (
         <ExperienceShelf {...focusProps} onHighlight={i => view.current?.highlightBook(i)}
           onPage={page => view.current?.showShelf(page)} />
-      ) : focus === "About Me" ? (
+      ) : section === "About Me" ? (
         <AboutMirror {...focusProps} />
       ) : focus === "Contact" ? (
         <ContactPrinter {...focusProps} />

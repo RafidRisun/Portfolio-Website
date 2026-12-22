@@ -4,8 +4,8 @@ import * as T from "three";
 // subject's local axes, so resizing and reversing the flight use the same path.
 export function focusView(camera: T.OrthographicCamera, target: T.Vector3,
   subject: { plane: T.Object3D; width: number; height: number },
-  reducedMotion: MediaQueryList, heightFraction: number | "cover", widthFraction?: number) {
-  const fullscreen = heightFraction === "cover";
+  reducedMotion: MediaQueryList, framing: number | "cover" | "cover-circle", widthFraction?: number) {
+  const fullscreen = typeof framing !== "number";
   const center = subject.plane.getWorldPosition(new T.Vector3());
   const orientation = subject.plane.getWorldQuaternion(new T.Quaternion());
   const start = new T.Euler(), end = new T.Euler().setFromQuaternion(orientation, "YXZ");
@@ -38,11 +38,14 @@ export function focusView(camera: T.OrthographicCamera, target: T.Vector3,
       const t = T.MathUtils.smoothstep(progress, 0, 1);
       const span = camera.top - camera.bottom;
       const from = span / camera.zoom;
-      // The monitor fills even a tall phone. Crop only its physical wallpaper,
-      // leaving the project grid free to lay out at the viewport's true size.
-      pixelsPerUnit = fullscreen
-        ? Math.max(w / size.x, h / size.y) * 1.025
-        : Math.min(w * (widthFraction ?? (w < 650 ? 0.92 : 0.86)) / size.x, h * heightFraction / size.y);
+      // To clear all four corners, a round mirror must span the viewport
+      // diagonal. A rectangular monitor only needs to cover both axes.
+      if (fullscreen) {
+        const cover = framing === "cover-circle" ? Math.hypot : Math.max;
+        pixelsPerUnit = cover(w / size.x, h / size.y) * 1.025;
+      } else {
+        pixelsPerUnit = Math.min(w * (widthFraction ?? (w < 650 ? 0.92 : 0.86)) / size.x, h * framing / size.y);
+      }
       // Exponential magnification keeps the apparent zoom speed even. Bring
       // the aim in faster so the subject stays in shot as the view narrows.
       const scale = Math.pow(h / (pixelsPerUnit * from), t);

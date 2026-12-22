@@ -129,7 +129,7 @@ function reverseWall(parent: T.Group, glass: T.Material) {
   for (let i = -2; i <= 2; i++) box(parent, ivory, 3.086, 2.25 + i * 0.097, 0.06, 1.555, 0.019, 0.033);
   box(parent, ivory, 3.086, 2.25, 0.057, 0.04, 0.507, 0.048);
   chair(parent, 2.018, 0.552, pi - 0.308, true);
-  return { mirror, dresserItems };
+  return { mirror, dresserItems, polished };
 }
 
 export function buildRoom(scene: T.Scene) {
@@ -154,12 +154,13 @@ export function buildRoom(scene: T.Scene) {
   const { desk, screen, seat, bulb } = workspace(room, deskWall);
   const mattress = bed(room);
   const window = windowUnit(deskWall);
-  const { mirror, dresserItems } = reverseWall(dressing, window.glass);
+  const { mirror, dresserItems, polished } = reverseWall(dressing, window.glass);
   batch(room);
   function nightMode(dark: boolean) {
     plaster.color.set(dark ? "#ffe7c6" : "#ffffff");
     sides.color.set(dark ? "#f5d6b0" : "#ffffff");
     trim.color.set(dark ? "#ffedce" : "#ffffff");
+    polished.color.set(dark ? "#8493c1" : "#ffffff");
     // Soft daylight reflected back onto the white walls, including the shaded pair.
     plaster.emissive.set(dark ? "#000000" : "#74797c");
     sides.emissive.set(dark ? "#000000" : "#606568");

@@ -76,30 +76,64 @@
   color: white;
   background: linear-gradient(180deg, #17132caa, #1a153285 45%, #100d24bc);
 }
-.dialog[data-section="Projects"][open] { display: flex; flex-direction: column; align-items: stretch; }
 [data-status="still"] .dialog[data-section="Projects"] {
   background: radial-gradient(ellipse at 60% 30%, #754577, #211a42 78%);
 }
-.dialog[data-section="Projects"] .bar {
+.dialog[data-section="About Me"] {
+  --text: #153639;
+  --action: #0c6761;
+  --paper: #ffffff94;
+  --glass: #e3f7f4b8;
+  --shine: #ffffff42;
+  --line: #29646530;
+  background: linear-gradient(125deg, transparent 16%, var(--shine) 16% 22%, transparent 22% 24%,
+    var(--shine) 24% 25%, transparent 25% 76%, var(--shine) 76% 82%, transparent 82%), var(--glass);
+}
+[data-night="true"] .dialog[data-section="About Me"] {
+  --text: #fff6e9;
+  --action: #ffcf92;
+  --paper: #ffffff12;
+  --glass: #151b38f2;
+  --shine: #abbaff0a;
+  --line: #dfe4ff38;
+}
+[data-status="still"] .dialog[data-section="About Me"] { --glass: #e3f5f3; }
+.dialog[open]:is([data-section="Projects"], [data-section="About Me"]) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.dialog:is([data-section="Projects"], [data-section="About Me"]) .bar {
   position: relative;
   flex: none;
   padding-block: var(--top) clamp(15px, 2.8dvh, 30px);
-  border-bottom: 1px solid #ffffff24;
-  background: #17132ebd;
   pointer-events: auto;
 }
-.dialog[data-section="Projects"] h2 {
+.dialog[data-section="Projects"] .bar {
+  border-bottom: 1px solid #ffffff24;
+  background: #17132ebd;
+}
+.dialog[data-section="About Me"] .bar {
+  border-bottom: 1px solid var(--line);
+  background: var(--glass);
+  flex-wrap: wrap;
+}
+.dialog[data-section="About Me"] .exit { box-shadow: none; border: 1px solid var(--line); }
+.dialog:is([data-section="Projects"], [data-section="About Me"]) h2 {
   padding: 0;
   box-shadow: none;
   background: none;
   font-size: clamp(23px, 2.2vw, 34px);
 }
 .dialog[data-section="Projects"] .exit:hover { background: #ffffff23; }
+@media (max-width: 760px) {
+  .dialog[data-section="About Me"] .bar { padding-block: max(10px, env(safe-area-inset-top)) 10px; gap: 8px; }
+}
 @media (max-width: 650px) {
   .bar { gap: 8px; }
   .bar h2, .exit { min-height: 42px; padding-inline: 0.85em; }
   .exit { font-size: 14px; }
-  .dialog[data-section="Projects"] h2 { font-size: 20px; gap: 7px; }
+  .dialog:is([data-section="Projects"], [data-section="About Me"]) h2 { font-size: 20px; gap: 7px; }
 }
 @media (max-width: 440px) {
   .dialog[data-section="Projects"] h2 svg { display: none; }
@@ -114,5 +148,5 @@
 @media (max-height: 550px) {
   .dialog { --top: max(8px, env(safe-area-inset-top)); }
   .bar h2, .exit { min-height: 36px; font-size: 14px; }
-  .dialog[data-section="Projects"] .bar { padding-bottom: 8px; }
+  .dialog:is([data-section="Projects"], [data-section="About Me"]) .bar { padding-bottom: 8px; }
 }

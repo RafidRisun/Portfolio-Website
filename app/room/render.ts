@@ -174,7 +174,7 @@ export function mountRoom(canvas: HTMLCanvasElement, labels: HTMLElement, onRead
   const views = {
     Projects: focusView(camera, orbit.target, room.screen, reducedMotion, "cover"),
     Experience: focusView(camera, orbit.target, room.shelf, reducedMotion, 0.62),
-    "About Me": focusView(camera, orbit.target, { plane: room.mirror, width: 1, height: 1 }, reducedMotion, 0.81, 0.88),
+    "About Me": focusView(camera, orbit.target, { plane: room.mirror, width: 1, height: 1 }, reducedMotion, "cover-circle"),
     Contact: focusView(camera, orbit.target, room.printOutput, reducedMotion, 0.91, 0.87),
     Hobbies: focusView(camera, orbit.target, room.fishTank, reducedMotion, 0.84, 0.92),
   };

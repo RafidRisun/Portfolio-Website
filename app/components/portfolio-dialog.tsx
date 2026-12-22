@@ -1,12 +1,11 @@
 import { FiArrowUpRight } from "react-icons/fi";
 import { experiences } from "../experience";
 import { contacts, location } from "../profile";
-import { AboutContent } from "./about-content";
 import { Interests } from "./aquarium";
 import { SectionDialog, type Section, type SectionProps } from "./section-dialog";
 import styles from "./portfolio-dialog.module.css";
 
-type FallbackSection = Exclude<Section, "Projects">;
+type FallbackSection = Exclude<Section, "Projects" | "About Me">;
 
 function Content({ section }: { section: FallbackSection }) {
   switch (section) {
@@ -25,7 +24,6 @@ function Content({ section }: { section: FallbackSection }) {
         ))}
       </ol>
     );
-    case "About Me": return <div className={styles.about}><AboutContent /></div>;
     case "Hobbies": return <Interests />;
     case "Contact": return (
       <ul>

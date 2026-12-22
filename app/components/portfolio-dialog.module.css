@@ -26,22 +26,6 @@
 .contact svg { margin-left: auto; }
 .contact:hover { color: var(--action); }
 .contact span { width: 26%; font-size: 14px; color: var(--secondary); }
-.about { padding: 20px 0 16px; }
-.about p + p { margin-top: 10px; }
-.about h3 { margin: 20px 0 10px; font-weight: 720; font-size: 19px; }
-.about h4 { margin: 13px 0 5px; font-weight: 700; }
-.about small { color: var(--secondary); }
-.about ul { display: flex; gap: 8px; flex-wrap: wrap; }
-.about li {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  font-size: 14px;
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-}
-.about li svg { font-size: 18px; color: var(--action); }
 @media (max-width: 520px) {
   .item strong { font-size: 15px; }
   .scroll .contact { display: grid; grid-template-columns: 1fr auto; gap: 3px; }
