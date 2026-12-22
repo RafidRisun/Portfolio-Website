@@ -28,60 +28,61 @@ function group(name: string, entries: [string, IconType][]) {
 }
 
 export const skillGroups = [
-  group("React & Next.js", [
-    ["React", FaReact], ["Next.js", RiNextjsFill], ["TypeScript", SiTypescript], ["JavaScript", FaJs],
-    ["Tailwind CSS", RiTailwindCssFill], ["Zustand", FiLayers], ["Formik", SiFormik], ["Axios", SiAxios],
+  group("Programming Languages", [
+    ["JavaScript", FaJs], ["TypeScript", SiTypescript], ["Python", FaPython],
+    ["C#", FiCode], ["C++", SiCplusplus],
   ]),
-  group("React Native & Expo", [
-    ["React Native", FaReact], ["Expo", SiExpo], ["TanStack Query", SiReactquery], ["Redux Toolkit", SiRedux],
-    ["RTK Query", SiRedux], ["AsyncStorage", FaDatabase], ["SecureStore", FiLock], ["Expo Audio", FiHeadphones],
+  group("Front-end", [
+    ["React", FaReact], ["Next.js", RiNextjsFill], ["Angular", FaAngular],
+    ["React Native", FaReact], ["Expo", SiExpo], ["Tailwind CSS", RiTailwindCssFill],
+    ["HTML", FaHtml5], ["CSS", FaCss3], ["Sass", FaSass], ["Bootstrap", FaBootstrap],
+    ["Redux Toolkit", SiRedux], ["Zustand", FiLayers], ["TanStack Query", SiReactquery],
+    ["RTK Query", SiRedux], ["Axios", SiAxios], ["Formik", SiFormik],
+    ["AsyncStorage", FaDatabase], ["SecureStore", FiLock], ["Expo Audio", FiHeadphones],
+    ["WordPress CMS", FaWordpress],
   ]),
-  group("Angular & .NET", [
-    ["Angular", FaAngular], ["Bootstrap", FaBootstrap], ["Sass", FaSass],
-    ["C#", FiCode], [".NET", AiOutlineDotNet], ["ASP.NET Core", AiOutlineDotNet], ["SignalR", FiZap],
-    ["REST APIs", FiCode], ["PostgreSQL", SiPostgresql],
+  group("Back-end", [
+    [".NET", AiOutlineDotNet], ["ASP.NET Core", AiOutlineDotNet], ["NestJS", SiNestjs],
+    ["FastAPI", SiFastapi], ["Pydantic", SiPydantic], ["REST APIs", FiCode], ["SignalR", FiZap],
+    ["tus", FiFileText], ["FFmpeg", SiFfmpeg], ["FFprobe", FiSearch],
   ]),
-  group("NestJS & TypeScript", [
-    ["NestJS", SiNestjs], ["TypeScript", SiTypescript], ["REST APIs", FiCode],
-  ]),
-  group("WordPress & web publishing", [
-    ["WordPress CMS", FaWordpress], ["HTML", FaHtml5], ["CSS", FaCss3],
-  ]),
-  group("Python & AI", [
-    ["Python", FaPython], ["FastAPI", SiFastapi], ["Pydantic", SiPydantic], ["LangChain", SiLangchain], ["RAG", FiSearch],
-    ["Gemini API", SiGooglegemini], ["OCR", FiFileText], ["AI-assisted workflows", FiLayers],
-  ]),
-  group("Data & search", [
-    ["PostgreSQL", SiPostgresql], ["PostGIS", FaDatabase], ["pgvector", FaDatabase], ["Qdrant", FaDatabase],
-    ["BM25", FiSearch], ["BGE embeddings", FiSearch], ["Firebase", SiFirebase], ["Oracle", FaDatabase],
+  group("Database", [
+    ["PostgreSQL", SiPostgresql], ["PostGIS", FaDatabase], ["pgvector", FaDatabase],
+    ["Qdrant", FaDatabase], ["Firebase", SiFirebase], ["Oracle", FaDatabase],
     ["SQL Server Management Studio", FaDatabase],
   ]),
-  group("Deployment & media", [
-    ["Docker", SiDocker], ["Docker Compose", SiDocker], ["Vercel", SiVercel], ["Caddy", SiCaddy],
-    ["FFmpeg", SiFfmpeg], ["FFprobe", FiSearch], ["tus", FiFileText], ["NAS", FaDatabase],
+  group("AI", [
+    ["LangChain", SiLangchain], ["RAG", FiSearch], ["Gemini API", SiGooglegemini],
+    ["BGE embeddings", FiSearch], ["BM25", FiSearch], ["OCR", FiFileText], ["AI-assisted workflows", FiLayers],
   ]),
-  group("Games & interactive systems", [
-    ["Unity", FaUnity], ["C#", FiCode], ["C++", SiCplusplus],
+  group("Deployment", [
+    ["Docker", SiDocker], ["Docker Compose", SiDocker], ["Vercel", SiVercel],
+    ["Caddy", SiCaddy], ["NAS", FaDatabase],
   ]),
-  group("Design & illustration", [
+  group("Games & Interactive Systems", [
+    ["Unity", FaUnity], ["Game mechanics", FiCode], ["Prototyping", FiLayers],
+  ]),
+  group("Design & Illustration", [
     ["Figma", FaFigma], ["Adobe Illustrator", SiAdobeillustrator], ["Adobe InDesign", SiAdobeindesign],
     ["Premiere Pro", SiAdobepremierepro], ["UI/UX design", FiGrid], ["Brand design", FiEdit3],
     ["Editorial layout", FiFileText], ["Proofreading", FiEdit3], ["Narrative illustration", FiFeather],
   ]),
-  group("Research & documentation", [
+  group("Research & Documentation", [
     ["Field interviews", FiEdit3], ["Usability studies", FiSearch], ["Field documentation", FiFileText],
     ["Photography", FiCamera],
   ]),
 ];
 
-export const skills = Array.from(new Map(skillGroups.flatMap(group => group.items).map(item => [item.id, item])).values());
+export const skills = skillGroups.flatMap(group => group.items);
+
+export const projectFields = ["Software", "Design", "UI/UX", "Research"] as const;
 
 export type Project = {
   id: number;
   title: string;
   tech: string;
   description: string;
-  field?: "Design" | "Research";
+  field?: (typeof projectFields)[number];
   live?: string;
   liveLabel?: string;
   repo?: string;
@@ -189,6 +190,33 @@ I’m building resumable uploads, authenticated video seeking and background med
     description: "I illustrated flipbooks released by Ek Bag Cox’s Bazar, a brand and merchandise project inspired by the coastal city.",
     live: "https://www.behance.net/gallery/218723457/Coxs-Bazar-Animation",
     liveLabel: "View animation",
+  },
+  {
+    id: 20,
+    title: "Admin Dashboard with Reusable Components",
+    field: "UI/UX",
+    tech: "Figma · August 2025",
+    description: "I designed an admin dashboard and a library of reusable components inspired by Material 3.",
+    live: "https://www.behance.net/gallery/248783935/Admin-Dashboard-with-Reusable-Components",
+    liveLabel: "View on Behance",
+  },
+  {
+    id: 21,
+    title: "Restaurant POS Application",
+    field: "UI/UX",
+    tech: "Figma · June 2025",
+    description: "I designed the flow for taking orders, putting them on hold, resuming them and collecting payments. I also designed the marketing site.",
+    live: "https://www.behance.net/gallery/248776435/Restaurant-POS",
+    liveLabel: "View on Behance",
+  },
+  {
+    id: 22,
+    title: "Wholesale Auction Bidding App",
+    field: "UI/UX",
+    tech: "Figma · July 2025",
+    description: "I designed the bidding experience for a wholesale auction app and its companion marketing site.",
+    live: "https://www.behance.net/gallery/248920201/Wholesale-Auction-Bidding-App",
+    liveLabel: "View on Behance",
   },
   {
     id: 8,
